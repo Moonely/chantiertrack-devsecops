@@ -19,7 +19,7 @@ jobs:
     steps:
       # Récupère le code du dépôt
       - name: Recuperer le code
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       # Affiche le titre de la pull request
       # La variable d'environnement évite l'injection de commande

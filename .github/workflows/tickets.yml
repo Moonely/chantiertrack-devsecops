@@ -1,0 +1,36 @@
+
+# Nom du workflow
+name: Tickets securises
+
+# Déclenche le workflow lorsqu'une pull request est créée ou mise à jour
+on:
+  pull_request:
+
+# Définit les permissions minimales du workflow
+permissions:
+  contents: read
+
+# Définition des tâches à exécuter
+jobs:
+  tickets:
+    name: Gestion des tickets
+    runs-on: ubuntu-latest
+
+    steps:
+      # Récupère le code du dépôt
+      - name: Recuperer le code
+        uses: actions/checkout@v5
+
+      # Affiche le titre de la pull request
+      # La variable d'environnement évite l'injection de commande
+      - name: Afficher le titre du ticket
+        env:
+          TITRE: ${{ github.event.pull_request.title }}
+        run: |
+          echo "Nouvelle pull request : $TITRE"
+      # Récupère le jeton depuis les secrets GitHub
+      # Le jeton n'est pas écrit directement dans le fichier
+      - name: Deployer
+        env:
+          DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+        run: ./deploy.sh

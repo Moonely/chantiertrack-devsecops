@@ -28,9 +28,7 @@ jobs:
           TITRE: ${{ github.event.pull_request.title }}
         run: |
           echo "Nouvelle pull request : $TITRE"
-      # Récupère le jeton depuis les secrets GitHub
-      # Le jeton n'est pas écrit directement dans le fichier
-      - name: Deployer
-        env:
-          DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
-        run: ./deploy.sh
+
+      # Le déploiement est désactivé car deploy.sh n'existe pas
+      - name: Deploiement non active
+        run: echo "Aucun déploiement demandé dans ce TP."
